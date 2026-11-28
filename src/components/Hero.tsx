@@ -1,6 +1,11 @@
-﻿import { useEffect, useRef } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { usePreferences } from "@/context/PreferencesContext";
+import { needsBlob } from "@/lib/needsBlob";
+
+const BANNER_DESKTOP = "/Assets/Header/VideoBanner.mp4";
+const BANNER_MOBILE = "/Assets/Header/VideoBanner-mobile.mp4";
+const BANNER_POSTER = "/Assets/Header/VideoBanner-poster.webp";
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -12,6 +17,38 @@ export default function Hero() {
   const maskRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Versión liviana en pantallas pequeñas; el póster se ve al instante mientras el video carga
+  const [bannerSrc] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? BANNER_MOBILE : BANNER_DESKTOP,
+  );
+  const [blobSrc, setBlobSrc] = useState<string | null>(null);
+
+  // Safari/iPhone: el hosting no admite descargas parciales, así que se baja el archivo completo (≈1–2,5 MB)
+  useEffect(() => {
+    if (!needsBlob) return;
+    let cancelled = false;
+    let url: string | null = null;
+    fetch(bannerSrc)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+      .then((blob) => {
+        if (cancelled || !blob.type.startsWith("video")) return;
+        url = URL.createObjectURL(blob);
+        setBlobSrc(url);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [bannerSrc]);
+
+  const videoSrc = needsBlob ? (blobSrc ?? undefined) : bannerSrc;
+
+  // iOS exige el atributo "muted" real en el elemento para permitir el autoplay
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.muted = true;
+  }, [videoSrc]);
 
   useEffect(() => {
     let raf = 0;
@@ -141,15 +178,15 @@ export default function Hero() {
             <div ref={maskRef} className="hero-mask">
               <video
                 ref={videoRef}
+                src={videoSrc}
+                poster={BANNER_POSTER}
                 autoPlay
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 className="hero-video absolute inset-0 h-full w-full object-cover"
-              >
-                <source src="/Assets/Header/VideoBanner.mp4" type="video/mp4" />
-              </video>
+              />
 
               <div className="hero-scroll absolute bottom-9 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2 md:bottom-10">
                 <div className="hero-chevrons" aria-hidden="true">

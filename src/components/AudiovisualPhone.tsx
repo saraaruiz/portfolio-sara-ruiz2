@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Bookmark, Film, Heart, MessageCircle, Play, Send, Volume2, VolumeX } from "lucide-react";
 
 import { usePreferences } from "@/context/PreferencesContext";
+import { needsBlob } from "@/lib/needsBlob";
 
 /**
  * DATOS — edita aquí.
@@ -97,18 +98,6 @@ const REELS: Reel[] = [
     tools: ["Higgsfield", "Magnific", "Edición"],
   },
 ];
-
-// Safari y todos los navegadores de iPhone exigen que el servidor responda a descargas parciales (HTTP 206).
-// El hosting actual no lo hace, así que en WebKit se baja el archivo completo y se reproduce desde memoria.
-// "?blob=1" en la URL fuerza este modo para probarlo en otros navegadores.
-const needsBlob = (() => {
-  if (typeof navigator === "undefined") return false;
-  const ua = navigator.userAgent;
-  const iOS = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const safari = /^((?!chrome|chromium|android).)*safari/i.test(ua);
-  const forced = new URLSearchParams(window.location.search).get("blob") === "1";
-  return iOS || safari || forced;
-})();
 
 function ReelItem({
   reel,
