@@ -21,7 +21,7 @@ const projects: Project[] = [
   {
     title: "Flowi",
     subtitle: "Demo de producto para comunidad UX/UI",
-    image: "/Assets/Proyectos/CoverFlowi.png",
+    image: "/Assets/Proyectos/CoverFlowi.webp",
     href: "/proyectos/flowi",
     previewHref: "/proyectos/flowi?embed=1",
     kind: "case",
@@ -47,7 +47,7 @@ const projects: Project[] = [
   {
     title: "Fuerza Interior",
     subtitle: "Plataforma de bienestar emocional con micro-habitos",
-    image: "/Assets/Proyectos/CoverFuerzaInterior.svg",
+    image: "/Assets/Proyectos/CoverFuerzaInterior.webp",
     href: "https://fuerza-interior.pages.dev/",
     kind: "site",
   },

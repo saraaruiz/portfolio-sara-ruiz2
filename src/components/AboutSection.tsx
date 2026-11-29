@@ -349,7 +349,7 @@ export default function AboutSection() {
                   style={{ clipPath: "circle(50% at 50% 50%)" }}
                 >
                   <img
-                    src="/Assets/Body/FotoSara.png"
+                    src="/Assets/Body/FotoSara.webp"
                     alt="Sara Ruiz"
                     loading="lazy"
                     decoding="async"

@@ -298,7 +298,7 @@ function PhoneScreenUI({ onReset, language }: { onReset: () => void; language: "
           {phase >= 4 && (
             <div className="msg-in relative w-fit max-w-[52%]">
               <HeartFloating />
-              <img src="/Assets/Contactame/StickerGato.png" alt={chatCopy.stickerAlt} className="block h-auto max-h-[72px] w-auto rounded-[8px] object-contain" loading="lazy" decoding="async" />
+              <img src="/Assets/Contactame/StickerGato.webp" alt={chatCopy.stickerAlt} className="block h-auto max-h-[72px] w-auto rounded-[8px] object-contain" loading="lazy" decoding="async" />
               <span className="mt-[3px] block text-right text-[7px] leading-none text-white/36">9:41</span>
             </div>
           )}
@@ -401,8 +401,8 @@ export default function ContactSection() {
             )}
           </div>
 
-          <img src="/Assets/Contactame/AvatarContactame.svg" alt="Sara sosteniendo celular" className="pointer-events-none absolute inset-0 z-30 h-full w-full select-none" loading="lazy" decoding="async" />
-          <img src="/Assets/Contactame/AvatarContactame.svg" alt="" aria-hidden className="pointer-events-none block w-full max-w-[1440px] select-none opacity-0" style={{ minWidth }} loading="lazy" decoding="async" />
+          <img src="/Assets/Contactame/AvatarContactame.webp" alt="Sara sosteniendo celular" className="pointer-events-none absolute inset-0 z-30 h-full w-full select-none" loading="lazy" decoding="async" />
+          <img src="/Assets/Contactame/AvatarContactame.webp" alt="" aria-hidden className="pointer-events-none block w-full max-w-[1440px] select-none opacity-0" style={{ minWidth }} loading="lazy" decoding="async" />
 
         </div>
       </div>

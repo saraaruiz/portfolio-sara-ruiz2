@@ -45,9 +45,31 @@ export default function Hero() {
 
   const videoSrc = needsBlob ? (blobSrc ?? undefined) : bannerSrc;
 
-  // iOS exige el atributo "muted" real en el elemento para permitir el autoplay
+  // Arranque automático: iOS exige "muted" y "playsinline" reales en el elemento.
+  // Si el sistema lo bloquea (modo de bajo consumo), arranca con el primer toque o scroll.
   useEffect(() => {
-    if (videoRef.current) videoRef.current.muted = true;
+    const video = videoRef.current;
+    if (!video || !videoSrc) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+
+    const events = ["touchstart", "touchend", "pointerdown", "scroll"] as const;
+    const stop = () => events.forEach((e) => window.removeEventListener(e, retry));
+    function retry() {
+      void video!
+        .play()
+        .then(stop)
+        .catch(() => undefined);
+    }
+    events.forEach((e) => window.addEventListener(e, retry, { passive: true }));
+    video.addEventListener("canplay", retry, { once: true });
+    retry();
+    return () => {
+      stop();
+      video.removeEventListener("canplay", retry);
+    };
   }, [videoSrc]);
 
   useEffect(() => {

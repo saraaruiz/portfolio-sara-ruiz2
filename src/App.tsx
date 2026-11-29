@@ -1,9 +1,10 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import Index from "./pages/Index";
-import FlowiCaseStudy from "./pages/FlowiCaseStudy";
-import SelectoCaseStudy from "./pages/SelectoCaseStudy";
-import VerytelCaseStudy from "./pages/VerytelCaseStudy";
+const FlowiCaseStudy = lazy(() => import("./pages/FlowiCaseStudy"));
+const SelectoCaseStudy = lazy(() => import("./pages/SelectoCaseStudy"));
+const VerytelCaseStudy = lazy(() => import("./pages/VerytelCaseStudy"));
 import NotFound from "./pages/NotFound";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 
@@ -14,6 +15,7 @@ function Shell() {
 
   return (
     <>
+      <Suspense fallback={<div className="min-h-screen bg-black" />}>
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/proyectos/flowi" element={<FlowiCaseStudy />} />
@@ -21,6 +23,7 @@ function Shell() {
         <Route path="/proyectos/verytel" element={<VerytelCaseStudy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
       {!embedded && <FloatingWhatsApp />}
     </>
   );
