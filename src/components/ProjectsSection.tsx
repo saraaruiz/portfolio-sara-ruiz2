@@ -13,6 +13,8 @@ type Project = {
   kind: "site" | "video" | "case" | "audiovisual";
   /** Enlace externo a la demo en video (se muestra como "Demo YouTube" en la ventana) */
   demoHref?: string;
+  /** Texto del botón de demo. Si se omite, se muestra "Demo YouTube" con ícono de play */
+  demoLabel?: { es: string; en: string };
   /** Clave para buscar las etiquetas de herramientas (por defecto, el título) */
   toolKey?: string;
 };
@@ -45,6 +47,16 @@ const projects: Project[] = [
     kind: "case",
   },
   {
+    title: "DealDesk",
+    subtitle: "Prototipo que revisa mensajes de un deal antes de enviarlos, para evitar errores de destinatario",
+    image: "/Assets/Proyectos/dealdesk/cover.jpg",
+    href: "https://dealdesk-case-study-presentation.pages.dev/#s1",
+    previewHref: "https://dealdesk-case-study-presentation.pages.dev/#s1",
+    kind: "case",
+    demoHref: "https://deal-desk-app.pages.dev/",
+    demoLabel: { es: "Ver la app", en: "Open the app" },
+  },
+  {
     title: "Fuerza Interior",
     subtitle: "Plataforma de bienestar emocional con micro-habitos",
     image: "/Assets/Proyectos/CoverFuerzaInterior.webp",
@@ -66,6 +78,7 @@ const toolLabelsByProject: Record<string, string[]> = {
   Selecto: ["#2023", "HTML", "CSS", "JavaScript", "React", "Java", "Spring Boot", "MySQL", "#2026", "Next.js", "Tailwind", "Framer Motion"],
   Flowi: ["UX Research", "UI Design", "PWA", "Demo YouTube"],
   Verytel: ["Figma", "Design system", "Tokens", "WCAG AA", "Auto Layout", "Dev Mode"],
+  DealDesk: ["FigJam", "Figma", "Wireframes", "Prototipo"],
   Audiovisual: ["Higgsfield", "Google Flow", "Edición de video", "Instagram"],
 };
 
@@ -80,6 +93,8 @@ export default function ProjectsSection() {
         subtitle:
           project.toolKey === "Selecto"
             ? "Redesign of a 2023 site: from non-responsive to a clear flow"
+            : project.title === "DealDesk"
+              ? "Prototype that reviews deal messages before they are sent, to prevent wrong-recipient mistakes"
             : project.title === "Verytel"
               ? "Design system and 3 landing pages with responsive tokens"
               : project.title === "Fuerza Interior"
@@ -99,6 +114,7 @@ export default function ProjectsSection() {
     previewHref: string;
     kind: Project["kind"];
     demoHref?: string;
+    demoLabel?: string;
   } | null>(null);
 
   return (
@@ -145,6 +161,7 @@ export default function ProjectsSection() {
                     previewHref,
                     kind: project.kind,
                     demoHref: project.demoHref,
+                    demoLabel: project.demoLabel?.[isEnglish ? "en" : "es"],
                   });
                 }}
                 className={`lux-card group relative h-[300px] w-full overflow-hidden rounded-[20px] border border-white/10 transition-[flex,transform] duration-500 ease-out sm:h-[330px] sm:rounded-[22px] md:h-full md:rounded-[24px] ${
@@ -262,8 +279,8 @@ export default function ProjectsSection() {
                   rel="noreferrer"
                   className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-center text-xs font-semibold uppercase tracking-[0.1em] text-white/85 transition-colors hover:text-white"
                 >
-                  <Play size={13} fill="currentColor" />
-                  Demo YouTube
+                  {projectModal.demoLabel ? <ExternalLink size={13} /> : <Play size={13} fill="currentColor" />}
+                  {projectModal.demoLabel ?? "Demo YouTube"}
                 </a>
               )}
               {projectModal.kind !== "audiovisual" && (
