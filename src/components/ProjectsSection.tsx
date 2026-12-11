@@ -21,6 +21,16 @@ type Project = {
 
 const projects: Project[] = [
   {
+    title: "DealDesk",
+    subtitle: "Prototipo que revisa mensajes de un deal antes de enviarlos, para evitar errores de destinatario",
+    image: "/Assets/Proyectos/dealdesk/cover.jpg",
+    href: "https://dealdesk-case-study-presentation.pages.dev/#s1",
+    previewHref: "https://dealdesk-case-study-presentation.pages.dev/#s1",
+    kind: "case",
+    demoHref: "https://deal-desk-app.pages.dev/",
+    demoLabel: { es: "Ver la app", en: "Open the app" },
+  },
+  {
     title: "Flowi",
     subtitle: "Demo de producto para comunidad UX/UI",
     image: "/Assets/Proyectos/CoverFlowi.webp",
@@ -45,16 +55,6 @@ const projects: Project[] = [
     href: "/proyectos/verytel",
     previewHref: "/proyectos/verytel?embed=1",
     kind: "case",
-  },
-  {
-    title: "DealDesk",
-    subtitle: "Prototipo que revisa mensajes de un deal antes de enviarlos, para evitar errores de destinatario",
-    image: "/Assets/Proyectos/dealdesk/cover.jpg",
-    href: "https://dealdesk-case-study-presentation.pages.dev/#s1",
-    previewHref: "https://dealdesk-case-study-presentation.pages.dev/#s1",
-    kind: "case",
-    demoHref: "https://deal-desk-app.pages.dev/",
-    demoLabel: { es: "Ver la app", en: "Open the app" },
   },
   {
     title: "Fuerza Interior",
