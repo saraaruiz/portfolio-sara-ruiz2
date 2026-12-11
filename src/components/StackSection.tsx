@@ -38,6 +38,7 @@ const fileNames = [
   "Lovable.svg",
   "Stitch.svg",
   "Trello.svg",
+  "Higgsfield.png",
 ];
 
 const labelByBase: Record<string, string> = {
@@ -47,7 +48,7 @@ const labelByBase: Record<string, string> = {
 };
 
 const logos: StackLogo[] = fileNames.map((file) => {
-  const base = file.replace(/\.svg$/i, "");
+  const base = file.replace(/\.(svg|png)$/i, "");
   return {
     file,
     label: labelByBase[base] ?? base,

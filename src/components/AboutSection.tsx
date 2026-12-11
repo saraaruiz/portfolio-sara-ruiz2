@@ -15,6 +15,14 @@ import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
 
 const socials = [
   {
+    id: "linkedin",
+    icon: "/Assets/Body/linkedin.svg",
+    label: "LinkedIn",
+    meta: "sararuiz-ux-ui",
+    actionLabel: "Conectemos",
+    href: "https://www.linkedin.com/in/sararuiz-ux-ui/",
+  },
+  {
     id: "whatsapp",
     icon: "/Assets/Body/whatsapp.svg",
     label: "WhatsApp",
@@ -29,22 +37,6 @@ const socials = [
     meta: "saruizdi@gmail.com",
     actionLabel: "Enviar rápido",
     href: "mailto:saruizdi@gmail.com",
-  },
-  {
-    id: "linkedin",
-    icon: "/Assets/Body/linkedin.svg",
-    label: "LinkedIn",
-    meta: "sararuiz-ux-ui",
-    actionLabel: "Conectemos",
-    href: "https://www.linkedin.com/in/sararuiz-ux-ui/",
-  },
-  {
-    id: "instagram",
-    icon: "/Assets/Body/instagram.svg",
-    label: "Instagram",
-    meta: "@saridesign__",
-    actionLabel: "Visitar",
-    href: "https://instagram.com/saridesign__",
   },
 ];
 
@@ -428,7 +420,7 @@ export default function AboutSection() {
               </div>
 
               <div ref={socialsWrapRef} className="mt-7 flex w-full max-w-[292px] items-center justify-center gap-2">
-                {socials.map((social) => (
+                {socials.map((social, socialIndex) => (
                   <div
                     key={social.id}
                     className="relative"
@@ -449,7 +441,8 @@ export default function AboutSection() {
                         alt={social.label}
                         loading="lazy"
                         decoding="async"
-                        className="h-[23px] w-[23px] opacity-80 transition-opacity duration-300 hover:opacity-100"
+                        className="social-icon-pulse h-[23px] w-[23px] opacity-80 transition-opacity duration-300 hover:opacity-100"
+                        style={{ animationDelay: `${socialIndex * 0.35}s` }}
                       />
                     </button>
 

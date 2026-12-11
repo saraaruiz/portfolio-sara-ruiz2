@@ -891,3 +891,13 @@ video{
   display: none !important;
   -webkit-appearance: none;
 }
+
+/* Pulso suave en los íconos de contacto (sección About) */
+@keyframes socialIconPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(212, 255, 89, 0)); }
+  50% { transform: scale(1.14); filter: drop-shadow(0 0 7px rgba(212, 255, 89, 0.55)); }
+}
+.social-icon-pulse { animation: socialIconPulse 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .social-icon-pulse { animation: none; }
+}

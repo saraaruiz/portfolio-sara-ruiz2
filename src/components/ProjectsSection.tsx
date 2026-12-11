@@ -13,8 +13,8 @@ type Project = {
   kind: "site" | "video" | "case" | "audiovisual";
   /** Enlace externo a la demo en video (se muestra como "Demo YouTube" en la ventana) */
   demoHref?: string;
-  /** Texto del botón de demo. Si se omite, se muestra "Demo YouTube" con ícono de play */
-  demoLabel?: { es: string; en: string };
+  /** Botones propios para la ventana. Si existen, reemplazan a "Demo YouTube" y "Abrir página completa" */
+  links?: { label: { es: string; en: string }; href: string }[];
   /** Clave para buscar las etiquetas de herramientas (por defecto, el título) */
   toolKey?: string;
 };
@@ -27,8 +27,13 @@ const projects: Project[] = [
     href: "https://dealdesk-case-study-presentation.pages.dev/#s1",
     previewHref: "https://dealdesk-case-study-presentation.pages.dev/#s1",
     kind: "case",
-    demoHref: "https://deal-desk-app.pages.dev/",
-    demoLabel: { es: "Ver la app", en: "Open the app" },
+    links: [
+      { label: { es: "Open home page", en: "Open home page" }, href: "https://deal-desk-app.pages.dev/" },
+      {
+        label: { es: "Open App", en: "Open App" },
+        href: "https://www.figma.com/proto/RokG2Rdyf5rHfFl8SatgUm/DealDesk-Case-Study?node-id=173-2546&scaling=scale-down&content-scaling=fixed&starting-point-node-id=173%3A2529&show-proto-sidebar=1",
+      },
+    ],
   },
   {
     title: "Flowi",
@@ -114,7 +119,7 @@ export default function ProjectsSection() {
     previewHref: string;
     kind: Project["kind"];
     demoHref?: string;
-    demoLabel?: string;
+    links?: { label: string; href: string }[];
   } | null>(null);
 
   return (
@@ -161,7 +166,7 @@ export default function ProjectsSection() {
                     previewHref,
                     kind: project.kind,
                     demoHref: project.demoHref,
-                    demoLabel: project.demoLabel?.[isEnglish ? "en" : "es"],
+                    links: project.links?.map((link) => ({ label: link.label[isEnglish ? "en" : "es"], href: link.href })),
                   });
                 }}
                 className={`lux-card group relative h-[300px] w-full overflow-hidden rounded-[20px] border border-white/10 transition-[flex,transform] duration-500 ease-out sm:h-[330px] sm:rounded-[22px] md:h-full md:rounded-[24px] ${
@@ -241,7 +246,7 @@ export default function ProjectsSection() {
 
       {projectModal && (
         <div className="fixed inset-0 z-[95] flex items-center justify-center bg-black/84 px-3 py-4 backdrop-blur-sm sm:px-6">
-          <div className="flex max-h-[94svh] w-full max-w-6xl flex-col overflow-hidden rounded-[22px] border border-white/12 bg-[#090909] p-3 shadow-2xl sm:rounded-[28px] sm:p-4">
+          <div className="flex max-h-[88svh] w-full max-w-5xl flex-col overflow-hidden rounded-[22px] border border-white/12 bg-[#090909] p-3 shadow-2xl sm:rounded-[28px] sm:p-4">
             <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
               <p className="min-w-0 truncate text-xs font-medium text-white/85 sm:text-sm">
                 {projectModal.kind === "case" ? "Case study" : projectModal.kind === "audiovisual" ? "Audiovisual" : isEnglish ? "Project preview" : "Vista previa del proyecto"} · {projectModal.title}
@@ -262,7 +267,7 @@ export default function ProjectsSection() {
                 </div>
               ) : (
                 <iframe
-                  className="h-[62svh] w-full sm:h-[70vh]"
+                  className="h-[56svh] w-full sm:h-[62svh]"
                   src={projectModal.previewHref}
                   title={`${projectModal.title}-preview`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -272,18 +277,30 @@ export default function ProjectsSection() {
             </div>
 
             <div className="mt-3 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:justify-end sm:gap-3">
-              {projectModal.demoHref && (
+              {projectModal.links?.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-center text-xs font-semibold uppercase tracking-[0.1em] text-white/85 transition-colors hover:text-white"
+                >
+                  <ExternalLink size={13} />
+                  {link.label}
+                </a>
+              ))}
+              {projectModal.demoHref && !projectModal.links && (
                 <a
                   href={projectModal.demoHref}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-center text-xs font-semibold uppercase tracking-[0.1em] text-white/85 transition-colors hover:text-white"
                 >
-                  {projectModal.demoLabel ? <ExternalLink size={13} /> : <Play size={13} fill="currentColor" />}
-                  {projectModal.demoLabel ?? "Demo YouTube"}
+                  <Play size={13} fill="currentColor" />
+                  Demo YouTube
                 </a>
               )}
-              {projectModal.kind !== "audiovisual" && (
+              {projectModal.kind !== "audiovisual" && !projectModal.links && (
                 <a
                   href={projectModal.href}
                   target="_blank"
