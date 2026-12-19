@@ -69,6 +69,14 @@ const projects: Project[] = [
     kind: "site",
   },
   {
+    title: "Qypher",
+    subtitle: "Brandbook 2026: voz, color, logotipo, tipografía, papelería y piezas gráficas",
+    image: "/Assets/Proyectos/qypher/cover.jpg",
+    href: "https://qypher-brandbook.pages.dev/",
+    previewHref: "https://qypher-brandbook.pages.dev/",
+    kind: "site",
+  },
+  {
     title: "Audiovisual",
     subtitle: "Contenido cinematografico para Instagram",
     image: "/Assets/Proyectos/CoverAudiovisual.jpg",
@@ -82,6 +90,7 @@ const toolLabelsByProject: Record<string, string[]> = {
   // Los elementos que empiezan con "#" son rótulos de grupo, no etiquetas
   Selecto: ["#2023", "HTML", "CSS", "JavaScript", "React", "Java", "Spring Boot", "MySQL", "#2026", "Next.js", "Tailwind", "Framer Motion"],
   Flowi: ["UX Research", "UI Design", "PWA", "Demo YouTube"],
+  Qypher: ["Brand identity", "Brandbook", "Tipografía", "Color"],
   Verytel: ["Figma", "Design system", "Tokens", "WCAG AA", "Auto Layout", "Dev Mode"],
   DealDesk: ["FigJam", "Figma", "Wireframes", "Prototipo"],
   Audiovisual: ["Higgsfield", "Google Flow", "Edición de video", "Instagram"],
@@ -100,6 +109,8 @@ export default function ProjectsSection() {
             ? "Redesign of a 2023 site: from non-responsive to a clear flow"
             : project.title === "DealDesk"
               ? "Prototype that reviews deal messages before they are sent, to prevent wrong-recipient mistakes"
+            : project.title === "Qypher"
+              ? "Brandbook 2026: voice, color, logo, typography, stationery and graphic pieces"
             : project.title === "Verytel"
               ? "Design system and 3 landing pages with responsive tokens"
               : project.title === "Fuerza Interior"
